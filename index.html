@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Communication Visual Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2>Initializing Simulator...</h2>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">DCVS</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#line-coding">Line Coding</a></li>
+            <li><a href="#error-detect">Error Detection</a></li>
+            <li><a href="#multiplexing">Multiplexing</a></li>
+            <li><a href="#modulation">Modulation</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button id="theme-toggle" title="Toggle Dark/Light Mode (D)">🌙</button>
+    </nav>
+
+    <div id="theory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Theory</h2>
+            <div id="modal-text"></div>
+        </div>
+    </div>
+
+    <!-- HOME -->
+    <section id="home" class="section">
+        <div class="hero">
+            <h1>Data Communication Visual Simulator</h1>
+            <p>Interactive tool to visualize core concepts of data communication networks.</p>
+        </div>
+        <div class="card-container">
+            <div class="card" onclick="location.href='#line-coding'">
+                <div class="icon">📈</div>
+                <h3>Line Coding</h3>
+                <p>Visualize NRZ, Manchester, and AMI encodings.</p>
+                <button class="btn">Start Simulation</button>
+            </div>
+            <div class="card" onclick="location.href='#error-detect'">
+                <div class="icon">🛡️</div>
+                <h3>Error Detection</h3>
+                <p>Simulate Parity and CRC checks step-by-step.</p>
+                <button class="btn">Start Simulation</button>
+            </div>
+            <div class="card" onclick="location.href='#multiplexing'">
+                <div class="icon">🔀</div>
+                <h3>Multiplexing</h3>
+                <p>Time Division Multiplexing (TDM) animation.</p>
+                <button class="btn">Start Simulation</button>
+            </div>
+            <div class="card" onclick="location.href='#modulation'">
+                <div class="icon">〰️</div>
+                <h3>Modulation</h3>
+                <p>ASK, FSK, and PSK digital modulation analog signals.</p>
+                <button class="btn">Start Simulation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINE CODING -->
+    <section id="line-coding" class="section">
+        <h2>Line Coding Simulator <button class="info-btn" data-theory="line-coding" title="Theory Details">ℹ️</button>
+        </h2>
+        <div class="controls-panel">
+            <input type="text" id="lc-input" placeholder="Binary Data (e.g., 10110)" maxlength="16">
+            <select id="lc-scheme">
+                <option value="NRZ-L">NRZ-L</option>
+                <option value="NRZ-I">NRZ-I</option>
+                <option value="Manchester">Manchester</option>
+                <option value="AMI">AMI</option>
+            </select>
+            <button class="btn" id="lc-simulate">Simulate</button>
+            <button class="btn btn-secondary" id="lc-reset">Reset</button>
+            <button class="btn btn-action" id="lc-download">📥 Download</button>
+        </div>
+        <div class="global-controls">
+            <button class="btn" id="lc-playpause" style="width: 100px;">⏸ Pause</button>
+            <label>Speed: <input type="range" id="lc-speed" min="1" max="10" value="5"></label>
+        </div>
+        <div class="canvas-container">
+            <canvas id="lc-canvas" width="900" height="300"></canvas>
+            <div class="explanation-panel" id="lc-explanation">Waiting for input...</div>
+        </div>
+    </section>
+
+    <!-- ERROR DETECTION -->
+    <section id="error-detect" class="section">
+        <h2>Error Detection Simulator <button class="info-btn" data-theory="error-detect"
+                title="Theory Details">ℹ️</button></h2>
+        <div class="controls-panel">
+            <select id="ed-type">
+                <option value="parity">Parity Check</option>
+                <option value="crc">CRC (Cyclic Redundancy Check)</option>
+            </select>
+            <input type="text" id="ed-input" placeholder="Binary Data (e.g., 1011)" maxlength="12">
+
+            <span id="ed-parity-options">
+                <select id="ed-parity-type">
+                    <option value="even">Even Parity</option>
+                    <option value="odd">Odd Parity</option>
+                </select>
+            </span>
+            <span id="ed-crc-options" style="display:none;">
+                <input type="text" id="ed-divisor" placeholder="Divisor (e.g., 1011)" maxlength="8">
+            </span>
+
+            <button class="btn" id="ed-simulate">Simulate</button>
+            <button class="btn btn-danger" id="ed-error-btn"
+                title="Flip a random bit to simulate an error in transmission">Add Error</button>
+            <button class="btn btn-secondary" id="ed-reset">Reset</button>
+        </div>
+        <div class="visualization-panel" id="ed-visual">
+            <div id="ed-steps">Steps will appear here...</div>
+            <div id="ed-result" class="result-box">Result: N/A</div>
+        </div>
+    </section>
+
+    <!-- MULTIPLEXING -->
+    <section id="multiplexing" class="section">
+        <h2>Multiplexing (TDM) <button class="info-btn" data-theory="multiplexing" title="Theory Details">ℹ️</button>
+        </h2>
+        <div class="controls-panel">
+            <label>Channels: <input type="number" id="tdm-channels" min="2" max="4" value="3"></label>
+            <div id="tdm-inputs">
+                <input type="text" id="tdm-ch1" placeholder="Ch 1 (101)" maxlength="4" value="101">
+                <input type="text" id="tdm-ch2" placeholder="Ch 2 (110)" maxlength="4" value="110">
+                <input type="text" id="tdm-ch3" placeholder="Ch 3 (011)" maxlength="4" value="011">
+                <input type="text" id="tdm-ch4" placeholder="Ch 4 (000)" maxlength="4" style="display:none;">
+            </div>
+            <button class="btn" id="tdm-simulate">Simulate</button>
+            <button class="btn btn-secondary" id="tdm-reset">Reset</button>
+        </div>
+        <div class="canvas-container">
+            <canvas id="tdm-canvas" width="900" height="300"></canvas>
+            <div class="explanation-panel" id="tdm-explanation">Waiting for simulation...</div>
+        </div>
+    </section>
+
+    <!-- MODULATION -->
+    <section id="modulation" class="section">
+        <h2>Digital Modulation <button class="info-btn" data-theory="modulation" title="Theory Details">ℹ️</button></h2>
+        <div class="controls-panel">
+            <input type="text" id="mod-input" placeholder="Binary Data (e.g., 1011)" maxlength="10">
+            <select id="mod-scheme">
+                <option value="ASK">ASK (Amplitude Shift Keying)</option>
+                <option value="FSK">FSK (Frequency Shift Keying)</option>
+                <option value="PSK">PSK (Phase Shift Keying)</option>
+            </select>
+            <button class="btn" id="mod-simulate">Simulate</button>
+            <button class="btn btn-secondary" id="mod-reset">Reset</button>
+            <button class="btn btn-action" id="mod-download">📥 Download</button>
+        </div>
+        <div class="global-controls">
+            <label>Speed: <input type="range" id="mod-speed" min="1" max="10" value="3"></label>
+        </div>
+        <div class="canvas-container">
+            <canvas id="mod-canvas" width="900" height="300"></canvas>
+            <div class="explanation-panel" id="mod-explanation">Waiting for input...</div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <h2 style="text-align: center; margin-bottom: 30px;">About / Theory</h2>
+        <div class="about-content">
+            <p><strong>Data Communication Visual Simulator</strong> is a production-quality interactive tool tailored
+                for university practical assignments and demonstrations. It visually breaks down complex data
+                transmission concepts into intuitive animations.</p>
+            <br>
+            <p>Keyboard Shortcuts (Active on hovered section):<br>
+                <code>S</code> - Simulate<br>
+                <code>R</code> - Reset<br>
+                <code>D</code> - Toggle Dark/Light Mode
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Data Communication Visual Simulator &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
